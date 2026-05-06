@@ -20,7 +20,14 @@
             <img src="img/logob.png" alt="Logo Mashka Box">
         </div>
 
-        <div class="enlaces-menu">
+        <!-- Botón hamburguesa (solo visible en móvil) -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="enlaces-menu" id="enlacesMenu">
             <a href="#inicio" class="menu">Inicio</a>
             <a href="#servicios" class="menu">Servicios</a>
             <a href="#planes" class="menu">Planes</a>
@@ -345,6 +352,24 @@
         <p>© 2026 MASHKA BOX TRAINING CLUB. Todos los derechos reservados.</p>
     </div>
 </footer>
+
+<!-- Script menú hamburguesa -->
+<script>
+    const toggle = document.getElementById('menuToggle');
+    const menu   = document.getElementById('enlacesMenu');
+    const links  = menu.querySelectorAll('.menu');
+
+    toggle.addEventListener('click', () => {
+        menu.classList.toggle('abierto');
+    });
+
+    // Cerrar menú al hacer clic en cualquier enlace
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            menu.classList.remove('abierto');
+        });
+    });
+</script>
 
 </body>
 </html>

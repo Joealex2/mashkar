@@ -87,6 +87,26 @@ section{
     border-bottom:3px solid yellow;
 }
 
+/* Menú hamburguesa (oculto por defecto en desktop) */
+.menu-toggle{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+    gap:5px;
+    padding:8px;
+    background:none;
+    border:none;
+}
+
+.menu-toggle span{
+    display:block;
+    width:26px;
+    height:3px;
+    background:white;
+    border-radius:3px;
+    transition:.3s;
+}
+
 /* =========================
    ESTRUCTURA GENERAL
 ========================= */
@@ -983,4 +1003,487 @@ section{
 .caja-texto,
 .caja-mensaje{
     font-family:'Montserrat', Arial, sans-serif;
+}
+
+/* ======================================
+   RESPONSIVE — TABLET (≤ 1024px)
+====================================== */
+
+@media (max-width: 1024px) {
+
+    body {
+        padding-top: 90px;
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    /* Menú: reducir gap */
+    .enlaces-menu {
+        gap: 20px;
+    }
+
+    .menu {
+        font-size: 13px;
+    }
+
+    /* Dos columnas: permitir wrap y reducir gap */
+    .dos-columnas {
+        gap: 40px;
+        margin: 60px auto;
+    }
+
+    /* Título principal más pequeño */
+    .titulo-principal {
+        font-size: 56px;
+    }
+
+    /* Subtítulo relativo en tablet */
+    .subtitulo-club {
+        left: 320px;
+        font-size: 22px;
+        width: 220px;
+    }
+
+    .frase1, .frase2 {
+        font-size: 22px;
+    }
+
+    .texto {
+        font-size: 18px;
+    }
+
+    .texto-inicio {
+        font-size: 17px;
+    }
+
+    /* Imágenes */
+    .img-principal,
+    .beneficios-imagen .img-servicio {
+        max-width: 340px;
+    }
+
+    .lista-servicios li {
+        font-size: 22px;
+    }
+
+    /* Planes */
+    .planes-contenedor {
+        gap: 30px;
+    }
+
+    .tabla-planes {
+        font-size: 15px;
+    }
+
+    .tabla-planes th,
+    .tabla-planes td {
+        padding: 14px 12px;
+    }
+
+    /* Horarios */
+    #horarios {
+        font-size: 36px;
+        white-space: normal;
+    }
+
+    .horarios-imagen .img-horario {
+        max-width: 350px;
+    }
+
+    /* Video */
+    .video {
+        height: 400px;
+    }
+
+    /* Mapa */
+    .mapa {
+        height: 280px;
+    }
+
+    /* Contacto */
+    .contacto-contenedor {
+        gap: 40px;
+    }
+
+    #contacto .titulo-seccion {
+        font-size: 46px;
+    }
+
+    /* Footer */
+    .footer-contenedor {
+        gap: 40px;
+    }
+}
+
+/* ======================================
+   RESPONSIVE — MÓVIL GRANDE (≤ 768px)
+====================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding-top: 80px;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    /* ---- MENÚ HAMBURGUESA ---- */
+    .menu-toggle {
+        display: flex;
+    }
+
+    .enlaces-menu {
+        display: none;
+        position: fixed;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: #142b3a;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 20px 0 30px;
+        border-bottom: 3px solid rgba(44,158,246,.849);
+        z-index: 999;
+    }
+
+    .enlaces-menu.abierto {
+        display: flex;
+    }
+
+    .menu {
+        padding: 14px 0;
+        font-size: 18px;
+        border-bottom: none;
+        width: 100%;
+        text-align: center;
+    }
+
+    .menu:hover {
+        border-bottom: none;
+        background: rgba(255,255,255,.06);
+    }
+
+    /* ---- DOS COLUMNAS → UNA COLUMNA ---- */
+    .dos-columnas {
+        flex-direction: column;
+        gap: 40px;
+        margin: 50px auto;
+    }
+
+    .dos-columnas > div {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Invertir orden en beneficios: texto arriba, imagen abajo */
+    .seccion-beneficios {
+        flex-direction: column-reverse;
+    }
+
+    /* ---- INICIO ---- */
+    .inicio-texto {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .titulo-principal {
+        font-size: clamp(52px, 14vw, 80px);
+        text-align: center;
+    }
+
+    .subtitulo-club {
+        position: static;
+        width: 100%;
+        font-size: 20px;
+        text-align: center;
+        margin: 8px 0 0 0;
+    }
+
+    .frase1, .frase2 {
+        font-size: 20px;
+    }
+
+    .frases-inicio {
+        margin-top: 18px;
+        margin-bottom: 30px;
+    }
+
+    .texto-inicio {
+        font-size: 16px;
+        max-width: 100%;
+    }
+
+    /* Imagen principal centrada */
+    .img-principal {
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    /* ---- BENEFICIOS ---- */
+    .beneficios-contenido {
+        padding-left: 0;
+    }
+
+    .beneficios-imagen .img-servicio {
+        max-width: 280px;
+    }
+
+    .lista-servicios li {
+        font-size: 18px;
+        padding: 14px 18px;
+    }
+
+    /* ---- PLANES ---- */
+    .seccion-planes {
+        margin-top: 60px;
+    }
+
+    .planes-contenedor {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    /* Tabla de planes scrolleable horizontalmente */
+    .planes-tabla {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tabla-planes {
+        min-width: 520px;
+        font-size: 14px;
+    }
+
+    .tabla-planes th,
+    .tabla-planes td {
+        padding: 12px 10px;
+    }
+
+    .precio-tabla {
+        font-size: 18px;
+    }
+
+    .planes-imagen .img-planes {
+        max-width: 280px;
+    }
+
+    /* ---- HORARIOS ---- */
+    .seccion-horarios {
+        flex-direction: column;
+        gap: 40px;
+        margin-top: 60px;
+    }
+
+    #horarios {
+        font-size: 32px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .horarios-imagen {
+        order: -1; /* imagen primero */
+    }
+
+    .horarios-imagen .img-horario {
+        max-width: 280px;
+    }
+
+    .horarios-contenido {
+        text-align: center;
+    }
+
+    .subtitulo-horarios {
+        font-size: 20px;
+    }
+
+    .tabla-horario {
+        max-width: 360px;
+        margin: 0 auto;
+    }
+
+    .tabla-horario th {
+        padding: 10px 18px;
+        font-size: 16px;
+    }
+
+    .tabla-horario td {
+        padding: 12px 18px;
+        font-size: 18px;
+    }
+
+    .tarjeta-sabado {
+        margin: 0 auto;
+    }
+
+    /* ---- UBICACIÓN ---- */
+    .seccion-ubicacion {
+        flex-direction: column;
+        gap: 40px;
+        margin-top: 60px;
+    }
+
+    .ubicacion-info {
+        text-align: center;
+    }
+
+    .mapa {
+        height: 260px;
+    }
+
+    .direccion {
+        font-size: 18px;
+    }
+
+    .titulo-video {
+        font-size: 24px;
+    }
+
+    .contenedor-video {
+        max-width: 100%;
+    }
+
+    .video {
+        height: 380px;
+    }
+
+    /* ---- CONTACTO ---- */
+    .seccion-contacto {
+        margin-top: 60px;
+    }
+
+    #contacto .titulo-seccion {
+        font-size: 36px;
+    }
+
+    .sub-contacto, .sin-costo {
+        font-size: 17px;
+    }
+
+    .sin-costo {
+        margin-bottom: 40px;
+    }
+
+    .contacto-contenedor {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    #contacto form {
+        grid-template-columns: 1fr;
+    }
+
+    .caja-mensaje {
+        grid-column: 1 / 2;
+    }
+
+    #contacto .boton {
+        grid-column: 1 / 2;
+        justify-self: stretch;
+        width: 100%;
+    }
+
+    /* ---- FOOTER ---- */
+    .footer-contenedor {
+        flex-direction: column;
+        gap: 35px;
+        padding: 40px 5%;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contacto {
+        flex: none;
+        width: 100%;
+    }
+
+    .footer-logo img {
+        margin-bottom: 14px;
+    }
+
+    .footer-copy {
+        font-size: 14px;
+        padding: 20px 5%;
+    }
+}
+
+/* ======================================
+   RESPONSIVE — MÓVIL PEQUEÑO (≤ 480px)
+====================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding-top: 75px;
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .barra-menu {
+        height: 65px;
+        padding: 0 4%;
+    }
+
+    .logo-menu img {
+        width: 88px;
+    }
+
+    .enlaces-menu {
+        top: 65px;
+    }
+
+    .titulo-principal {
+        font-size: clamp(44px, 16vw, 64px);
+    }
+
+    .frase1, .frase2 {
+        font-size: 17px;
+    }
+
+    .texto-inicio {
+        font-size: 15px;
+    }
+
+    .img-principal,
+    .beneficios-imagen .img-servicio,
+    .horarios-imagen .img-horario,
+    .planes-imagen .img-planes {
+        max-width: 240px;
+    }
+
+    .lista-servicios li {
+        font-size: 16px;
+        padding: 12px 14px;
+    }
+
+    .tabla-planes {
+        min-width: 440px;
+        font-size: 13px;
+    }
+
+    .titulo-seccion {
+        font-size: clamp(28px, 8vw, 40px);
+    }
+
+    #contacto .titulo-seccion {
+        font-size: 30px;
+    }
+
+    .video {
+        height: 300px;
+    }
+
+    .mapa {
+        height: 220px;
+    }
+
+    .boton {
+        padding: 13px 24px;
+        font-size: 14px;
+    }
+
+    .hora-sabado {
+        font-size: 22px;
+    }
 }
